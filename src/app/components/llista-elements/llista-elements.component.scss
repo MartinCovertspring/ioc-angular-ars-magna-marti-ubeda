@@ -1,0 +1,60 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+// Llistat en graella: diverses columnes a escriptori, una sola a mòbil
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.loading {
+  padding: 1rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  color: #1d4ed8;
+}
+
+// Banner d'error quan l'API no respon
+.error-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #b91c1c;
+  border-radius: 6px;
+  color: #991b1b;
+
+  p {
+    margin: 0;
+  }
+}
+
+.detail-panel {
+  background-color: #f1f5f9;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state {
+  padding: 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0.8rem;
+  }
+}

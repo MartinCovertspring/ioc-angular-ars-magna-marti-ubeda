@@ -6,7 +6,7 @@
       "descripcio": "Una mica com si l’Odissea i la Buildungsroman alemana del romanticisme tinguessin un fill als estats units i es digués Sal Paradise.",
       "categoria": "Novel·la",
       "dataCreacio": "1957-09-05",
-      "estrelles": 8.0,
+      "estrelles": 8,
       "destacat": false
     },
     {
@@ -15,7 +15,7 @@
       "descripcio": "Fa una mica de por i tot perquè sembla que parli d’avui dia. Això del Big Brother et deixa ben ratllat, però t’obre molt els ulls.",
       "categoria": "Ciència-ficció",
       "dataCreacio": "1949-06-08",
-      "estrelles": 9.0,
+      "estrelles": 9,
       "destacat": true
     },
     {
@@ -89,6 +89,16 @@
       "dataCreacio": "1967-06-05",
       "estrelles": 9.5,
       "destacat": true
+    },
+    {
+      "titol": "Ulysses",
+      "descripcio": "La gran novel·la del segle XX segons alguns i el frau més elaborat i fanfarrós de la literatura universal segons d'altres.",
+      "categoria": "Novel·la",
+      "dataCreacio": "2026-12-09",
+      "estrelles": 7,
+      "destacat": false,
+      "id": "B_RXq4gZm-Y"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

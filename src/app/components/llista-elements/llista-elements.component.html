@@ -5,10 +5,8 @@
   <app-barra-cerca (filtrarEvent)="filtrarElements($event)" (restablirEvent)="restablirFiltres()">
   </app-barra-cerca>
 
-  <!-- Comptador de resultats -->
-  <div class="counter-results">
-    <p><strong>Resultats trobats:</strong> {{ llibresFiltrats.length }}</p>
-  </div>
+  <!-- Formulari per crear un llibre nou (POST) -->
+  <app-formulari-nou-llibre></app-formulari-nou-llibre>
 
   <!-- Panell de detall de l'element seleccionat (Condicional amb @if) -->
   @if (elementSeleccionat) {
@@ -17,17 +15,31 @@
     <p><strong>Títol:</strong> {{ elementSeleccionat.titol }}</p>
     <p><strong>Categoria:</strong> {{ elementSeleccionat.categoria }}</p>
     <p><strong>Descripció:</strong> {{ elementSeleccionat.descripcio }}</p>
-    <p><strong>Estrelles:</strong> ⭐ {{ elementSeleccionat.estrelles }}</p>
-    <!-- pipe per formatar la data -->
-    <p><strong>Data de creació:</strong> {{ elementSeleccionat.dataCreacio | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Puntuació:</strong> ⭐ {{ elementSeleccionat.puntuacio }}</p>
+    <p><strong>Estat de lectura:</strong> {{ elementSeleccionat.estatLectura }}</p>
+    <p><strong>Data de publicació:</strong> {{ elementSeleccionat.dataPublicacio }}</p>
     <button (click)="elementSeleccionat = undefined" class="btn-close">Tancar Detall</button>
   </div>
   }
 
+  <!-- Estats del servei: càrrega, error o llistat -->
+  @if (llibreService.estat().estat === 'carregant') {
+  <p class="loading" role="status" aria-live="polite">Carregant llibres des de l'API...</p>
+  } @else if (llibreService.estat().estat === 'error') {
+  <div class="error-banner" role="alert">
+    <p>{{ llibreService.estat().error }}</p>
+    <button type="button" (click)="reintentar()">Reintentar</button>
+  </div>
+  } @else {
+  <!-- Comptador de resultats -->
+  <div class="counter-results" role="status" aria-live="polite">
+    <p><strong>Resultats trobats:</strong> {{ llibreService.estat().llibres.length }}</p>
+  </div>
+
   <!-- Llistat de targetes o missatge de buit amb @for / @if / @else -->
-  @if (llibresFiltrats.length > 0) {
+  @if (llibreService.estat().llibres.length > 0) {
   <div class="grid">
-    @for (llibre of llibresFiltrats; track llibre.id) {
+    @for (llibre of llibreService.estat().llibres; track llibre.id) {
     <app-targeta-element [element]="llibre" (seleccionat)="seleccionarElement($event)">
     </app-targeta-element>
     }
@@ -36,5 +48,6 @@
   <div class="empty-state">
     <p> No s'ha trobat cap element que coincideixi amb els criteris de cerca.</p>
   </div>
+  }
   }
 </div>

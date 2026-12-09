@@ -1,0 +1,53 @@
+<section class="nou-llibre" aria-labelledby="titol-nou-llibre">
+  <h3 id="titol-nou-llibre">Afegir un llibre nou</h3>
+
+  <form [formGroup]="formulari" (ngSubmit)="crear()">
+    <div class="form-group">
+      <label for="nouTitol">Títol:</label>
+      <input type="text" id="nouTitol" formControlName="titol">
+      @if (formulari.controls.titol.invalid && formulari.controls.titol.touched) {
+        <small class="error-message" role="alert">El títol és obligatori (mínim 2 caràcters).</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="nouDescripcio">Descripció:</label>
+      <textarea id="nouDescripcio" formControlName="descripcio" rows="2"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="nouCategoria">Categoria:</label>
+      <select id="nouCategoria" formControlName="categoria">
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="nouPuntuacio">Puntuació (0-10):</label>
+      <input type="number" id="nouPuntuacio" formControlName="puntuacio" min="0" max="10" step="0.1">
+      @if (formulari.controls.puntuacio.invalid && formulari.controls.puntuacio.touched) {
+        <small class="error-message" role="alert">La puntuació ha d'estar entre 0 i 10.</small>
+      }
+    </div>
+
+    <div class="form-group checkbox">
+      <input type="checkbox" id="nouDestacat" formControlName="destacat">
+      <label for="nouDestacat">Destacat</label>
+    </div>
+
+    <button type="submit" [disabled]="enviant()">
+      @if (enviant()) { Desant... } @else { Crear llibre }
+    </button>
+  </form>
+
+  <div aria-live="polite">
+    @if (missatgeExit()) {
+      <p class="missatge-exit" role="status">{{ missatgeExit() }}</p>
+    }
+    @if (missatgeError()) {
+      <p class="error-message" role="alert">{{ missatgeError() }}</p>
+    }
+  </div>
+</section>

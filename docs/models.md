@@ -10,3 +10,15 @@
 | `estatLectura` (`string?`)        | `estatLectura` (`string`)    | Es neteja i normalitza a `'Llegit'`, `'Llegint'` o `'Pendent'`.                          |
 | `estrelles` (`number \| string?`) | `puntuacio` (`number`)       | Es converteix amb `Number(...)`, evitant `NaN` i limitant el valor entre `0` i `10`.     |
 | `destacat` (`boolean?`)           | `destacat` (`boolean`)       | Es converteix a booleà amb `Boolean(...)` (`false` per defecte).                         |
+
+## Fitxers
+
+- Model de l'API: `src/app/models/llibres-api.model.ts` (`LlibreApi`)
+- Model intern: `src/app/models/llibre.model.ts` (`Llibre`)
+- Models auxiliars de cerca, estat i alta: `src/app/models/cerca.model.ts` (`CriterisCerca`, `CercaDesada`, `EstatLlibres`, `NouLlibre`)
+- Adaptador: `src/app/adaptadors/llibre.adapter.ts`
+  - `adaptLlibreFromApi()` → transforma un `LlibreApi` en `Llibre`
+  - `adaptLlibresFromApi()` → transforma una llista sencera
+  - `prepararLlibreApi()` → converteix un `NouLlibre` del formulari al format que espera l'API (POST)
+
+La vista (`LlistaElementsComponent` i `TargetaElementComponent`) només rep objectes `Llibre` ja adaptats pel servei.

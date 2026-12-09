@@ -1,16 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BarraCerca } from './barra-cerca.component';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { BarraCercaComponent } from './barra-cerca.component';
 
-describe('BarraCerca', () => {
-  let component: BarraCerca;
-  let fixture: ComponentFixture<BarraCerca>;
+describe('BarraCercaComponent', () => {
+  let component: BarraCercaComponent;
+  let fixture: ComponentFixture<BarraCercaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BarraCerca],
+      imports: [BarraCercaComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(BarraCerca);
+    fixture = TestBed.createComponent(BarraCercaComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

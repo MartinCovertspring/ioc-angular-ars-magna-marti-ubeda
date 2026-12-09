@@ -1,5 +1,6 @@
 import { LlibreApi } from '../models/llibres-api.model';
 import { Llibre } from '../models/llibre.model';
+import { NouLlibre } from '../models/cerca.model';
 
 export function adaptLlibreFromApi(raw: LlibreApi): Llibre {
   const titolNet = (raw.titol ?? '').trim() || 'Sense títol';
@@ -37,6 +38,23 @@ export function adaptLlibreFromApi(raw: LlibreApi): Llibre {
     estatLectura: estatFinal,
     puntuacio: puntuacioFinal,
     destacat: Boolean(raw.destacat)
+  };
+}
+
+// Adapta una llista sencera de respostes de l'API
+export function adaptLlibresFromApi(raw: LlibreApi[]): Llibre[] {
+  return raw.map(adaptLlibreFromApi);
+}
+
+// Prepara les dades del formulari per enviar-les amb POST (format de l'API)
+export function prepararLlibreApi(nou: NouLlibre): Omit<LlibreApi, 'id'> {
+  return {
+    titol: nou.titol.trim(),
+    descripcio: nou.descripcio.trim(),
+    categoria: nou.categoria,
+    dataCreacio: new Date().toISOString().slice(0, 10),
+    estrelles: Number(nou.puntuacio),
+    destacat: nou.destacat
   };
 }
 

@@ -1,39 +1,42 @@
-import { Component } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common'; 
-import { Element } from '../../models/element.model';
-import { ELEMENTS } from '../../dades mock/mock';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Llibre } from '../../models/llibre.model';
+import { CriterisCerca } from '../../models/cerca.model';
+import { LlibreService } from '../../services/llibre.service';
 import { BarraCercaComponent } from '../barra-cerca/barra-cerca.component';
 import { TargetaElementComponent } from '../targeta-element/targeta-element.component';
+import { FormulariNouLlibreComponent } from '../formulari-nou-llibre/formulari-nou-llibre.component';
 
 @Component({
   selector: 'app-llista-elements',
   standalone: true,
-  imports: [CommonModule, BarraCercaComponent, TargetaElementComponent],
+  imports: [CommonModule, BarraCercaComponent, TargetaElementComponent, FormulariNouLlibreComponent],
   templateUrl: './llista-elements.component.html',
   styleUrl: './llista-elements.component.scss'
 })
-export class LlistaElementsComponent {
-  llibres: Element[] = ELEMENTS;
-  llibresFiltrats: Element[] = [...this.llibres];
-  elementSeleccionat?: Element;
+export class LlistaElementsComponent implements OnInit {
+  // El component només llegeix l'estat del servei; no fa peticions HTTP directament
+  llibreService = inject(LlibreService);
+  elementSeleccionat?: Llibre;
 
-  filtrarElements(filtre: { text: string, categoria: string }) {
-    const textBusca = filtre.text.toLowerCase();
-    const catBusca = filtre.categoria;
+  ngOnInit() {
+    this.llibreService.carregarTot();
+  }
 
-    this.llibresFiltrats = this.llibres.filter(llibre => {
-      const coincideixText = llibre.titol.toLowerCase().includes(textBusca);
-      const coincideixCat = catBusca === '' || llibre.categoria === catBusca;
-      return coincideixText && coincideixCat;
-    });
+  filtrarElements(criteris: CriterisCerca) {
+    this.llibreService.cercar(criteris);
   }
 
   // Restablir tots els filtres
   restablirFiltres() {
-    this.llibresFiltrats = [...this.llibres];
+    this.llibreService.carregarTot();
   }
 
-  seleccionarElement(element: Element) {
+  reintentar() {
+    this.llibreService.reintentar();
+  }
+
+  seleccionarElement(element: Llibre) {
     this.elementSeleccionat = element;
   }
 }

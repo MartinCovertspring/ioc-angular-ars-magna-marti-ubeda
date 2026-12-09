@@ -26,6 +26,39 @@ ng new ioc-angular-ars-magna-marti-ubeda --routing=true --style=scss --ssr=false
 
 Projecte base llest
 
+## EAC3 - Serveis, API i formularis (branca `ra3-serveis`)
+
+- **Branca:** `ra3-serveis`
+- **TypeScript:** 6.0.x · **RxJS:** 7.8 · **json-server:** 1.0.0-beta.15 (dependència de desenvolupament)
+
+### Comandes
+
+```bash
+npm install      # instal·lar dependències
+npm run api      # arrencar l'API local (json-server, port 3000)
+ng serve         # arrencar Angular (http://localhost:4200) — també: npm start
+npm test         # executar els tests
+npm run build    # compilar el projecte
+```
+
+Cal tenir `npm run api` i `ng serve` en marxa alhora (dos terminals).
+
+### API local
+
+- Fitxer de dades: `servidor/elements.json` (10 llibres)
+- URL base: `http://localhost:3000` (constant `API_URL` a `src/app/config/api.config.ts`)
+- Endpoint: `http://localhost:3000/elements`
+
+### Serveis, models, adaptadors i formularis
+
+- Serveis: `LlibreService` (GET, POST, estats, reintent i `switchMap`) i `HistorialCerquesService` (localStorage)
+- Models: `LlibreApi`, `Llibre`, i `CriterisCerca` / `CercaDesada` / `EstatLlibres` / `NouLlibre`
+- Adaptador: `src/app/adaptadors/llibre.adapter.ts`
+- Validador asíncron: `src/app/validadors/text-amb-resultats.validator.ts`
+- Formularis reactius: cerca (`barra-cerca`) i alta de llibre (`formulari-nou-llibre`)
+
+Documentació tècnica: [docs/serveis.md](docs/serveis.md), [docs/models.md](docs/models.md) i [docs/formularis.md](docs/formularis.md).
+
 ## Enllaç del repositori
 
 https://github.com/MartinCovertspring/ioc-angular-ars-magna-marti-ubeda

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Element } from '../../models/element.model';
+import { Llibre } from '../../models/llibre.model';
 import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categoria.component';
 
 @Component({
@@ -11,8 +11,8 @@ import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categ
   styleUrl: './targeta-element.component.scss'
 })
 export class TargetaElementComponent {
-  @Input() element!: Element;
-  @Output() seleccionat = new EventEmitter<Element>();
+  @Input() element!: Llibre;
+  @Output() seleccionat = new EventEmitter<Llibre>();
 
   onSelect() {
     this.seleccionat.emit(this.element);

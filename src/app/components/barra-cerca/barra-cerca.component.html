@@ -1,31 +1,59 @@
-<form #filtreForm="ngForm" (ngSubmit)="aplicarFiltres()" class="filter-form">
+<form [formGroup]="formulari" (ngSubmit)="aplicarFiltres()" class="filter-form" aria-label="Cerca de llibres">
 
   <div class="form-group">
-    <label for="filtreText">Cerca per títol:</label>
-    <input type="text" id="filtreText" name="filtreText" [(ngModel)]="filtreText" required minlength="3"
-      #textInput="ngModel" placeholder="Escriu mínim 3 caràcters...">
+    <label for="filtreText">Cerca per títol o descripció:</label>
+    <input type="text" id="filtreText" formControlName="text" placeholder="Escriu mínim 3 caràcters..."
+      [attr.aria-invalid]="mostrarErrors" aria-describedby="filtreText-missatges">
 
-    <!-- Missatge d'error visible quan el camp no compleix la longitud mínima o s'ha tocat -->
-    <div *ngIf="textInput.invalid && (textInput.dirty || textInput.touched)" class="error-message">
-      <small *ngIf="textInput.errors?.['required']">El camp de cerca és obligatori.</small>
-      <small *ngIf="textInput.errors?.['minlength']">Cal introduir un mínim de 3 caràcters.</small>
+    <!-- Missatges de validació: només quan correspon -->
+    <div id="filtreText-missatges" aria-live="polite">
+      @if (text.pending) {
+        <small class="info-message" role="status">Comprovant si hi ha resultats...</small>
+      } @else if (mostrarErrors) {
+        @if (text.hasError('minlength')) {
+          <small class="error-message" role="alert">Cal introduir un mínim de 3 caràcters.</small>
+        } @else if (text.hasError('senseResultats')) {
+          <small class="error-message" role="alert">Cap llibre coincideix amb aquest text.</small>
+        }
+      }
     </div>
   </div>
 
   <div class="form-group">
     <label for="categoria">Categoria:</label>
-    <select id="categoria" name="categoria" [(ngModel)]="categoriaSeleccionada">
+    <select id="categoria" formControlName="categoria">
       <option value="">-- Totes les categories --</option>
-      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      @for (cat of categories; track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
     </select>
   </div>
 
   <div class="form-actions">
-    <!-- Botó d'aplicació deshabilitat quan el formulari és invàlid -->
-    <button type="submit" [disabled]="filtreForm.invalid">Aplicar Filtres</button>
+    <!-- Botó d'aplicació deshabilitat quan el formulari és invàlid o s'està validant -->
+    <button type="submit" [disabled]="formulari.invalid || formulari.pending">Aplicar Filtres</button>
 
-    <!-- Botó específic per restablir -->
-    <button type="button" (click)="restablirFiltres()" class="btn-reset">Restablir</button>
+    <!-- Botó específic per netejar la cerca -->
+    <button type="button" (click)="restablirFiltres()" class="btn-reset">Netejar cerca</button>
   </div>
 
 </form>
+
+<!-- Historial de cerques desat a localStorage -->
+<section class="historial" aria-labelledby="titol-historial">
+  <h3 id="titol-historial">Historial de cerques</h3>
+  @if (historial.historial().length > 0) {
+    <ul>
+      @for (cerca of historial.historial(); track cerca.data) {
+        <li>
+          <button type="button" class="btn-historial" (click)="recuperarCerca(cerca)">
+            {{ cerca.text }}@if (cerca.categoria) { · {{ cerca.categoria }} }
+          </button>
+        </li>
+      }
+    </ul>
+    <button type="button" class="btn-reset" (click)="historial.netejar()">Esborrar historial</button>
+  } @else {
+    <p>Encara no hi ha cerques desades.</p>
+  }
+</section>
