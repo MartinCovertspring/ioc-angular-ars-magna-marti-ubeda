@@ -1,0 +1,48 @@
+<div class="container">
+  @if (carregant()) {
+  <p class="loading" role="status">Carregant llibre...</p>
+  } @else if (llibre(); as llibre) {
+  <article class="detall">
+    <header class="detall-capcalera">
+      <h2>{{ llibre.titol }}</h2>
+      <app-etiqueta-categoria [categoria]="llibre.categoria" [esDestacat]="llibre.destacat" />
+    </header>
+
+    <!-- Pestanyes: cada enllaç només canvia el queryParam ?tab= -->
+    <nav class="pestanyes" aria-label="Seccions del detall">
+      <a [routerLink]="[]" [queryParams]="{ tab: 'descripcio' }" queryParamsHandling="merge"
+        [class.activa]="pestanya() === 'descripcio'" [attr.aria-current]="pestanya() === 'descripcio' ? 'page' : null">
+        Descripció
+      </a>
+      <a [routerLink]="[]" [queryParams]="{ tab: 'valoracio' }" queryParamsHandling="merge"
+        [class.activa]="pestanya() === 'valoracio'" [attr.aria-current]="pestanya() === 'valoracio' ? 'page' : null">
+        Valoració
+      </a>
+    </nav>
+
+    @if (pestanya() === 'valoracio') {
+    <dl>
+      <dt>Puntuació</dt>
+      <dd>⭐ {{ llibre.puntuacio }} / 10</dd>
+      <dt>Estat de lectura</dt>
+      <dd>{{ llibre.estatLectura }}</dd>
+      <dt>Destacat</dt>
+      <dd>{{ llibre.destacat ? 'Sí' : 'No' }}</dd>
+    </dl>
+    } @else {
+    <p>{{ llibre.descripcio }}</p>
+    <p><strong>Data de publicació:</strong> {{ llibre.dataPublicacio }}</p>
+    }
+
+    <div class="accions">
+      <button type="button" class="btn-reset" (click)="tornarAlCataleg()">Tornar al catàleg</button>
+    </div>
+  </article>
+  } @else {
+  <section class="detall">
+    <h2>Llibre no trobat</h2>
+    <p role="alert">{{ error() }}</p>
+    <a routerLink="/cataleg">Tornar al catàleg</a>
+  </section>
+  }
+</div>

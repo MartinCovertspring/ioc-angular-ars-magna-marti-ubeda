@@ -1,42 +1,28 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { Llibre } from '../../models/llibre.model';
-import { CriterisCerca } from '../../models/cerca.model';
-import { LlibreService } from '../../services/llibre.service';
-import { BarraCercaComponent } from '../barra-cerca/barra-cerca.component';
 import { TargetaElementComponent } from '../targeta-element/targeta-element.component';
-import { FormulariNouLlibreComponent } from '../formulari-nou-llibre/formulari-nou-llibre.component';
 
 @Component({
   selector: 'app-llista-elements',
   standalone: true,
-  imports: [CommonModule, BarraCercaComponent, TargetaElementComponent, FormulariNouLlibreComponent],
+  imports: [ScrollingModule, TargetaElementComponent],
   templateUrl: './llista-elements.component.html',
-  styleUrl: './llista-elements.component.scss'
+  styleUrl: './llista-elements.component.scss',
+  // OnPush (ja és el valor per defecte a Angular 22, però el posem explícit):
+  // el component només es torna a pintar quan rep una llista nova (canvi de referència)
+  // o quan l'usuari hi interactua. Les dades venen d'un signal del servei, que sempre crea arrays nous.
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class LlistaElementsComponent implements OnInit {
-  // El component només llegeix l'estat del servei; no fa peticions HTTP directament
-  llibreService = inject(LlibreService);
-  elementSeleccionat?: Llibre;
+export class LlistaElementsComponent {
+  // Component presentacional: rep els llibres i avisa del llibre seleccionat
+  @Input({ required: true }) llibres: Llibre[] = [];
+  @Output() seleccionat = new EventEmitter<Llibre>();
 
-  ngOnInit() {
-    this.llibreService.carregarTot();
-  }
+  // Alçada fixa de cada fila en píxels (necessària per al scroll virtual del CDK)
+  alcadaFila = 200;
 
-  filtrarElements(criteris: CriterisCerca) {
-    this.llibreService.cercar(criteris);
-  }
-
-  // Restablir tots els filtres
-  restablirFiltres() {
-    this.llibreService.carregarTot();
-  }
-
-  reintentar() {
-    this.llibreService.reintentar();
-  }
-
-  seleccionarElement(element: Llibre) {
-    this.elementSeleccionat = element;
+  seleccionarElement(llibre: Llibre) {
+    this.seleccionat.emit(llibre);
   }
 }

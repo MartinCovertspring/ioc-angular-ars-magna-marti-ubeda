@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Llibre } from '../../models/llibre.model';
 import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categoria.component';
@@ -8,7 +8,9 @@ import { EtiquetaCategoriaComponent } from '../etiqueta-categoria/etiqueta-categ
   standalone: true,
   imports: [CommonModule, EtiquetaCategoriaComponent],
   templateUrl: './targeta-element.component.html',
-  styleUrl: './targeta-element.component.scss'
+  styleUrl: './targeta-element.component.scss',
+  // OnPush explícit: la targeta només es repinta si rep un llibre nou o si l'usuari clica el botó
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TargetaElementComponent {
   @Input() element!: Llibre;

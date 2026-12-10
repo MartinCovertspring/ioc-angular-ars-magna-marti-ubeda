@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CercaDesada, CriterisCerca } from '../../models/cerca.model';
@@ -29,6 +29,14 @@ export class BarraCercaComponent {
     }),
     categoria: new FormControl('', { nonNullable: true })
   });
+
+  // Criteris que venen de la URL (?text=&categoria=): omplen el formulari en obrir la pàgina.
+  // emitEvent: false evita que el canvi de valor es tracti com si l'usuari hagués escrit.
+  @Input() set valorsInicials(criteris: CriterisCerca | undefined) {
+    if (criteris) {
+      this.formulari.patchValue(criteris, { emitEvent: false });
+    }
+  }
 
   @Output() filtrarEvent = new EventEmitter<CriterisCerca>();
   @Output() restablirEvent = new EventEmitter<void>();

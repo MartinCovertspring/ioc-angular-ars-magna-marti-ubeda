@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Estadístiques</h2>
+
+  <ul class="explicacio">
+    <li><strong>Llibres:</strong> total de llibres del catàleg</li>
+    <li><strong>Puntuació mitjana:</strong> mitjana de les puntuacions de 0 a 10.</li>
+    <li><strong>Destacats:</strong> llibres marcats com a destacats.</li>
+    <li><strong>Per categoria:</strong> quants llibres hi ha de cada categoria.</li>
+  </ul>
+
+  @if (llibreService.estat().estat === 'error') {
+  <p class="error-message" role="alert">{{ llibreService.estat().error }}</p>
+  }
+
+  <!-- Secció amb @defer -->
+  @defer (on viewport) {
+  <app-estadistiques-llibres [llibres]="llibreService.estat().llibres" />
+  } @placeholder {
+  <p class="placeholder">Les estadístiques es carregaran quan arribeu aquí.</p>
+  } @loading (minimum 300ms) {
+  <p class="placeholder" role="status">Carregant estadístiques...</p>
+  }
+</div>

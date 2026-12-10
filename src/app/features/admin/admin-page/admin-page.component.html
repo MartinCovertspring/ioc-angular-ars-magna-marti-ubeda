@@ -1,0 +1,12 @@
+<section class="container" aria-labelledby="titol-admin">
+  <h2 id="titol-admin">Administració del catàleg</h2>
+
+  @if (auth.usuari(); as usuari) {
+  <p>Sessió iniciada com a <strong>{{ usuari.nom }}</strong>.</p>
+  }
+
+  <!-- Formulari nou llibrte -->
+  <app-formulari-nou-llibre></app-formulari-nou-llibre>
+
+  <button type="button" (click)="anarAlCataleg()">Veure el catàleg actualitzat</button>
+</section>

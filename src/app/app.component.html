@@ -1,5 +1,34 @@
 <a href="#main-content" class="skip-link">Saltar al contingut principal</a>
 
+<!-- Capçalera amb la navegació principal -->
+<header class="capcalera">
+  <p class="logo">{{ appTitle }}</p>
+
+  <nav aria-label="Navegació principal">
+    <a routerLink="/cataleg" routerLinkActive="actiu" ariaCurrentWhenActive="page">Catàleg</a>
+    <a routerLink="/estadistiques" routerLinkActive="actiu" ariaCurrentWhenActive="page">Estadístiques</a>
+    <a routerLink="/admin/nou" routerLinkActive="actiu" ariaCurrentWhenActive="page">Afegir llibre</a>
+
+    @if (auth.usuari(); as usuari) {
+      <button type="button" class="btn-sortir" (click)="sortir()">Sortir ({{ usuari.nom }})</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="actiu" ariaCurrentWhenActive="page">Inici de sessió</a>
+    }
+  </nav>
+</header>
+
+<!-- Fil d'Ariadna -->
+<nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+  @for (molla of molles(); track molla.url; let ultima = $last) {
+    @if (ultima) {
+      <span aria-current="page">{{ molla.etiqueta }}</span>
+    } @else {
+      <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
+      <span aria-hidden="true"> › </span>
+    }
+  }
+</nav>
+
 <main id="main-content">
-  <app-llista-elements></app-llista-elements>
+  <router-outlet />
 </main>

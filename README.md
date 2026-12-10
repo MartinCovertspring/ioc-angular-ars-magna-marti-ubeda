@@ -33,7 +33,7 @@ Projecte base llest
 
 ### Comandes
 
-```bash
+```
 npm install      # instal·lar dependències
 npm run api      # arrencar l'API local (json-server, port 3000)
 ng serve         # arrencar Angular (http://localhost:4200) — també: npm start
@@ -41,11 +41,9 @@ npm test         # executar els tests
 npm run build    # compilar el projecte
 ```
 
-Cal tenir `npm run api` i `ng serve` en marxa alhora (dos terminals).
-
 ### API local
 
-- Fitxer de dades: `servidor/elements.json` (10 llibres)
+- Fitxer de dades: `servidor/elements.json`
 - URL base: `http://localhost:3000` (constant `API_URL` a `src/app/config/api.config.ts`)
 - Endpoint: `http://localhost:3000/elements`
 
@@ -59,6 +57,22 @@ Cal tenir `npm run api` i `ng serve` en marxa alhora (dos terminals).
 
 Documentació tècnica: [docs/serveis.md](docs/serveis.md), [docs/models.md](docs/models.md) i [docs/formularis.md](docs/formularis.md).
 
-## Enllaç del repositori
+## EAC4 - Navegació, arquitectura i optimització (branca `ra4-navegacio`)
 
-https://github.com/MartinCovertspring/ioc-angular-ars-magna-marti-ubeda
+### Mapa de rutes
+
+| Ruta                                     | Component o secció                    | Tipus                         | Protecció   |
+| ---------------------------------------- | ------------------------------------- | ----------------------------- | ----------- |
+| `/`                                      | redirecció a `/cataleg`               | redirecció                    | pública     |
+| `/cataleg?text=&categoria=`              | `CatalegPageComponent`                | `loadComponent`               | pública     |
+| `/llibres/:id?tab=descripcio\|valoracio` | `DetallPageComponent`                 | `loadComponent` amb paràmetre | pública     |
+| `/login?returnUrl=`                      | `LoginPageComponent`                  | `loadComponent`               | pública     |
+| `/estadistiques`                         | `EstadistiquesPageComponent`          | `loadComponent`               | pública     |
+| `/admin/nou`                             | `ADMIN_ROUTES` → `AdminPageComponent` | `loadChildren` (secció lazy)  | `authGuard` |
+| `**`                                     | redirecció a `/cataleg`               | comodí                        | pública     |
+
+### Ruta protegida
+
+- Ruta: `/admin/nou` (enllaç **Afegir llibre**).
+- Credencials test: usuari **`llull`**, contrasenya **`arsmagna`**.
+- Servei: `src/app/services/auth.service.ts` · Guard: `src/app/guards/auth.guard.ts`

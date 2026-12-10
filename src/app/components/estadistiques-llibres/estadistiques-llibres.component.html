@@ -1,0 +1,26 @@
+<section class="estadistiques" aria-labelledby="titol-resum">
+  <h3 id="titol-resum">Resum del catàleg</h3>
+  <p>
+    Llibres: <strong>{{ llibres.length }}</strong> ·
+    Puntuació mitjana: <strong>{{ puntuacioMitjana | number: '1.1-1' }}</strong> ·
+    Destacats: <strong>{{ totalDestacats }}</strong>
+  </p>
+
+  <table>
+    <caption>Llibres per categoria</caption>
+    <thead>
+      <tr>
+        <th scope="col">Categoria</th>
+        <th scope="col">Llibres</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (fila of perCategoria; track fila.categoria) {
+        <tr>
+          <td>{{ fila.categoria }}</td>
+          <td>{{ fila.total }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

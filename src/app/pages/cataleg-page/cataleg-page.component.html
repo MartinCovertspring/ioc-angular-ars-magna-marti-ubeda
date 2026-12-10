@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>Catàleg de Llibres - Ars Magna</h2>
+
+  <!-- Formulari de filtres (rep els criteris que venen de la URL) -->
+  <app-barra-cerca [valorsInicials]="criterisInicials" (filtrarEvent)="filtrarElements($event)"
+    (restablirEvent)="restablirFiltres()">
+  </app-barra-cerca>
+
+  <!-- Estats del servei: càrrega, error o llistat -->
+  @if (llibreService.estat().estat === 'carregant') {
+  <p class="loading" role="status" aria-live="polite">Carregant llibres des de l'API...</p>
+  } @else if (llibreService.estat().estat === 'error') {
+  <div class="error-banner" role="alert">
+    <p>{{ llibreService.estat().error }}</p>
+    <button type="button" (click)="reintentar()">Reintentar</button>
+  </div>
+  } @else {
+  <!-- Comptador de resultats -->
+  <div class="counter-results" role="status" aria-live="polite">
+    <p><strong>Resultats trobats:</strong> {{ llibreService.estat().llibres.length }}</p>
+  </div>
+
+  <!-- Llista virtualitzada (OnPush + Angular CDK) -->
+  <app-llista-elements [llibres]="llibreService.estat().llibres" (seleccionat)="veureDetall($event)">
+  </app-llista-elements>
+  }
+</div>

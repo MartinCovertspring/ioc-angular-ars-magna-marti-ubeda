@@ -1,46 +1,25 @@
 # Formularis
 
-Tots dos formularis són reactius (`ReactiveFormsModule`, `FormGroup` i `FormControl` amb `nonNullable`).
+Tots són formularis reactius (`FormGroup` i `FormControl`).
 
-## Formulari de cerca (`src/app/components/barra-cerca/`)
+## Cerca (`barra-cerca`)
 
-| Control | Validacions | Missatge d'error |
-| --- | --- | --- |
-| `text` | `Validators.minLength(3)` (síncrona) | "Cal introduir un mínim de 3 caràcters." |
-| `text` | `textAmbResultatsValidator` (asíncrona) | "Cap llibre coincideix amb aquest text." |
-| `categoria` | — (opcional, `''` = totes) | — |
+- `text`: mínim 3 caràcters, i un validador asíncron que mira a l'API si hi ha resultats (espera 400 ms abans de consultar).
+- `categoria`: opcional.
+- "Aplicar Filtres" envia la cerca i "Netejar cerca" la buida.
+- Les cerques es guarden a l'historial (`localStorage`). Si cliques una cerca de l'historial, es torna a fer.
 
-- **Validació asíncrona:** `src/app/validadors/text-amb-resultats.validator.ts`. Consulta l'API amb `LlibreService.comptarResultats()` i retorna `{ senseResultats: true }` si no hi ha cap llibre.
-- **Debounce:** el validador espera `timer(400)` abans de consultar l'API. Si l'usuari continua escrivint, el `FormControl` cancel·la la validació anterior i la petició no es fa.
-- Mentre valida, el control queda `pending` i es mostra "Comprovant si hi ha resultats...".
-- **Missatges:** només es mostren si el camp és invàlid i s'ha tocat o modificat (`dirty || touched`).
-- **Enviament:** el botó "Aplicar Filtres" (o Retorn) emet `CriterisCerca` amb `@Output() filtrarEvent`; `LlistaElementsComponent` crida `LlibreService.cercar()`.
-- **Neteja:** "Netejar cerca" fa `reset()` del formulari i emet `restablirEvent` (es recarrega tot el llistat).
+## Llibre nou (`formulari-nou-llibre`)
 
-### Historial de cerques
+Fa un POST a l'API. Ara és a `/admin/nou` (cal iniciar sessió).
 
-- Cada cerca vàlida enviada es desa amb `HistorialCerquesService.desar()` a `localStorage`.
-- No es desen duplicats consecutius (mateix text i categoria).
-- L'historial es mostra sota el formulari; en clicar una cerca, s'omple el formulari i es torna a llançar.
-- "Esborrar historial" buida la llista.
-- Els accessos a `localStorage` estan protegits amb `try/catch`.
+- `titol`: obligatori, mínim 2 caràcters
+- `categoria`: obligatòria
+- `puntuacio`: obligatòria, de 0 a 10
+- `descripcio` i `destacat`: opcionals
 
-## Formulari de llibre nou (`src/app/components/formulari-nou-llibre/`)
+## Login (`login-page`)
 
-Crea un llibre amb `LlibreService.crearLlibre()` (POST a l'API).
+Usuari i contrasenya obligatoris. Si són incorrectes surt un missatge d'error.
 
-| Control | Validacions |
-| --- | --- |
-| `titol` | `required`, `minLength(2)` |
-| `descripcio` | — |
-| `categoria` | `required` |
-| `puntuacio` | `required`, `min(0)`, `max(10)` |
-| `destacat` | — |
-
-Quan el POST acaba bé es mostra un missatge amb `role="status"`; si falla, un missatge amb `role="alert"`.
-
-## Accessibilitat
-
-- Cada camp té un `<label for>` associat al seu `id`.
-- Missatges d'estat amb `role="status"` / `aria-live="polite"` i errors amb `role="alert"`.
-- Focus visible global definit a `src/styles.scss`.
+Els errors només surten quan has tocat el camp, i tots els camps tenen `label`.

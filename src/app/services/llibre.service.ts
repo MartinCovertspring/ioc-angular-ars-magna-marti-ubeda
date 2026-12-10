@@ -61,6 +61,13 @@ export class LlibreService {
     this.criteris$.next(this.darrersCriteris);
   }
 
+  // Un sol llibre pel seu identificador (GET /elements/:id). L'utilitza la pàgina de detall
+  obtenirPerId(id: string): Observable<Llibre> {
+    return this.http.get<LlibreApi>(`${this.url}/${id}`).pipe(
+      map(adaptLlibreFromApi)
+    );
+  }
+
   // Crea un llibre nou amb POST i refresca el llistat
   crearLlibre(nou: NouLlibre): Observable<Llibre> {
     return this.http.post<LlibreApi>(this.url, prepararLlibreApi(nou)).pipe(

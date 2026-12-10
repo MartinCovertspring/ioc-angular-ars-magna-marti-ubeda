@@ -1,0 +1,31 @@
+<form class="login" [formGroup]="formulari" (ngSubmit)="entrar()" aria-labelledby="titol-login">
+  <h2 id="titol-login">Inici de sessió</h2>
+
+  @if (returnUrl !== '/cataleg') {
+    <p class="avis" role="status">Cal iniciar sessió per accedir a <code>{{ returnUrl }}</code>.</p>
+  }
+
+  <div class="form-group">
+    <label for="nom">Usuari:</label>
+    <input type="text" id="nom" formControlName="nom" autocomplete="username">
+    @if (formulari.controls.nom.invalid && formulari.controls.nom.touched) {
+      <small class="error-message" role="alert">L'usuari és obligatori.</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="contrasenya">Contrasenya:</label>
+    <input type="password" id="contrasenya" formControlName="contrasenya" autocomplete="current-password">
+    @if (formulari.controls.contrasenya.invalid && formulari.controls.contrasenya.touched) {
+      <small class="error-message" role="alert">La contrasenya és obligatòria.</small>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error-message" role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit">Entrar</button>
+
+  <p class="ajuda">Credencials de prova: usuari <code>llull</code> i contrasenya <code>arsmagna</code>.</p>
+</form>
